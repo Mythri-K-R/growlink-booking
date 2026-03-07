@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { plants } from '@/data/plants';
 import PlantCard from '@/components/PlantCard';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { Search, SlidersHorizontal, X, Sprout } from 'lucide-react';
 
 const Plants = () => {
   const { lang, t } = useLanguage();
