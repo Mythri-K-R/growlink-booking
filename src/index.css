@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=DM+Serif+Display&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 120 20% 99%;
+    --foreground: 150 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 10% 15%;
+
+    --primary: 100 55% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 110 60% 38%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 120 20% 95%;
+    --muted-foreground: 150 8% 42%;
+
+    --accent: 30 65% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 15% 88%;
+    --input: 120 15% 88%;
+    --ring: 100 55% 48%;
+
+    --radius: 0.75rem;
+
+    --section-bg: 120 25% 96%;
+    --footer-bg: 150 15% 12%;
+    --footer-foreground: 120 10% 85%;
+
+    --brand-warm: 45 90% 55%;
+    --brand-leaf: 140 60% 35%;
+    --brand-earth: 25 45% 40%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    font-family: 'DM Sans', 'Noto Sans Kannada', sans-serif;
+  }
+
+  .dark {
+    --background: 150 10% 6%;
+    --foreground: 120 10% 93%;
+    --card: 150 10% 10%;
+    --card-foreground: 120 10% 93%;
+    --popover: 150 10% 10%;
+    --popover-foreground: 120 10% 93%;
+    --primary: 100 55% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 110 60% 38%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 150 8% 16%;
+    --muted-foreground: 120 8% 62%;
+    --accent: 30 65% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 8% 20%;
+    --input: 150 8% 20%;
+    --ring: 100 55% 48%;
+    --section-bg: 150 10% 8%;
+    --footer-bg: 150 12% 4%;
+    --footer-foreground: 120 10% 85%;
+    --brand-warm: 45 90% 55%;
+    --brand-leaf: 140 60% 35%;
+    --brand-earth: 25 45% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1, h2, h3 {
+    font-family: 'DM Serif Display', serif;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 lg:px-16 lg:py-24;
+  }
+  .container-custom {
+    @apply mx-auto max-w-7xl;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  }
+  .text-gradient-warm {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--brand-warm)));
+  }
+  .bg-gradient-hero {
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.9), hsl(var(--secondary) / 0.85), hsl(var(--brand-leaf) / 0.8));
+  }
+}
