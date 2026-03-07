@@ -18,9 +18,9 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
-  base: "/growlink-booking/",
+  base: process.env.GITHUB_ACTIONS ? "/growlink-booking/" : "/",
   build: {
-    outDir: "docs",
+    outDir: "dist",
     emptyOutDir: true,
   },
 }));
