@@ -45,9 +45,10 @@ const Footer = () => {
                 { to: '/plants', label: t('nav.plants') },
                 { to: '/about', label: t('nav.about') },
                 { to: '/gallery', label: t('nav.gallery') },
+                { to: '/blog', label: t('nav.blog') },
                 { to: '/contact', label: t('nav.contact') },
               ].map(link => (
-                <Link key={link.to} to={link.to} className="text-sm opacity-70 hover:opacity-100 hover:text-primary transition-all">
+                <Link key={link.to} to={link.to} onClick={() => window.scrollTo(0, 0)} className="text-sm opacity-70 hover:opacity-100 hover:text-primary transition-all">
                   {link.label}
                 </Link>
               ))}

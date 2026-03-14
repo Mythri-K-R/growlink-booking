@@ -3,15 +3,20 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useBooking } from '@/contexts/BookingContext';
 import { Link } from 'react-router-dom';
 import { Minus, Plus, Trash2, MessageCircle, ShoppingBag } from 'lucide-react';
+import { plants } from '@/data/plants';
 
 const MyBookings = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { bookings, removeBooking, updateQuantity, clearBookings } = useBooking();
 
   const sendWhatsApp = () => {
-    const lines = bookings.map(b => `${b.name} - ${b.quantity}`).join('\n');
+    const lines = bookings.map(b => {
+      const plantInfo = plants.find(p => p.id === b.id);
+      const name = lang === 'kn' && plantInfo?.nameKn ? plantInfo.nameKn : b.name;
+      return `${name} - ${b.quantity}`;
+    }).join('\n');
     const total = bookings.reduce((s, b) => s + b.price * b.quantity, 0);
-    const msg = `Hello Balaji Plantation Nursery,\n\nI would like to book the following plants:\n\n${lines}\n\nEstimated Total: ₹${total}\n\nPlease share availability and final price.\n\nThank you.`;
+    const msg = `Hello Balaji Plantation Nursery,\n\nI would like to book the following plants:\n\n${lines}\n\n${t('bookings.estimatedTotal')}: ₹${total}\n\nPlease share availability and final price.\n\nThank you.`;
     window.open(`https://wa.me/919742244431?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
@@ -31,11 +36,14 @@ const MyBookings = () => {
         ) : (
           <>
             <div className="space-y-4 mb-8">
-              {bookings.map(item => (
+              {bookings.map(item => {
+                const plantInfo = plants.find(p => p.id === item.id);
+                const displayTitle = lang === 'kn' && plantInfo?.nameKn ? plantInfo.nameKn : item.name;
+                return (
                 <div key={item.id} className="flex gap-4 p-4 bg-card rounded-xl border border-border">
-                  <img src={item.image} alt={item.name} className="w-20 h-20 object-cover rounded-lg shrink-0" />
+                  <img src={item.image} alt={displayTitle} className="w-20 h-20 object-cover rounded-lg shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold">{item.name}</h3>
+                    <h3 className="font-semibold">{displayTitle}</h3>
                     <p className="text-sm text-primary font-bold">₹{item.price} × {item.quantity} = ₹{item.price * item.quantity}</p>
                     <div className="flex items-center gap-2 mt-2">
                       <button onClick={() => updateQuantity(item.id, item.quantity - 1)} className="p-1 rounded border border-border hover:bg-muted">
@@ -51,12 +59,13 @@ const MyBookings = () => {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="bg-section p-6 rounded-xl border border-border mb-6">
               <div className="flex justify-between text-lg font-bold mb-4">
-                <span>Estimated Total</span>
+                <span>{t('bookings.estimatedTotal')}</span>
                 <span className="text-primary">₹{bookings.reduce((s, b) => s + b.price * b.quantity, 0)}</span>
               </div>
               <button
